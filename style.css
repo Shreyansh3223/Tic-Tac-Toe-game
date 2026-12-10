@@ -100,8 +100,13 @@ button {
     background-color: #334155;
     aspect-ratio: 1;
     border-radius: 12px;
-    transition: 0.2s;
+    transition: background-color 0.2s;
     cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    font-weight: bold;
 }
 
 .box:hover {
@@ -142,4 +147,13 @@ button {
     margin-top: 8px;
     font-size: 25px;
     color: #38bdf8;
+}
+
+/* Box text color styling */
+.xStyle {
+    color: #38BDf8;
+}
+
+.oStyle {
+    color: #FB7185;
 }
