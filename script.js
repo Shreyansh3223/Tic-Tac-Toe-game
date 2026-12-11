@@ -5,6 +5,7 @@ const restartBtn = document.querySelector(".restart-btn");
 const playerXScore = document.querySelector(".playerX");
 const drawScore = document.querySelector(".draw");
 const playerOScore = document.querySelector(".playerO");
+const newGameBtn = document.querySelector(".newGame-btn");
 
 let turnX = true;
 let gameActive = true;
@@ -92,7 +93,7 @@ const checkWinner = () => {
   }
 };
 
-// Restart Game
+// Restart Game functionality
 const restartBoard = () => {
   for(let box of boxes) {
     box.innerText = "";
@@ -105,7 +106,19 @@ const restartBoard = () => {
   result.innerText = "";
 }
 
-// Restart button add click event
-restartBtn.addEventListener("click", () => {
+restartBtn.addEventListener("click", restartBoard);
+
+
+// New game functionality
+const newGame = () => {
   restartBoard();
-})
+  scoreX = 0;
+  draw = 0;
+  scoreO = 0;
+
+  playerXScore.innerText = scoreX;
+  drawScore.innerText = draw;
+  playerOScore.innerText = scoreO;
+}
+
+newGameBtn.addEventListener("click", newGame);
