@@ -53,6 +53,10 @@ const checkWinner = () => {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
         playerStatus.innerText = "Game Over!";
         gameActive = false;
+        
+        pattern.forEach((index) => {
+            boxes[index].classList.add("winner")
+        })
         return;
       }
     }

@@ -109,7 +109,7 @@ button {
     font-weight: bold;
 }
 
-.box:hover {
+.box:not(.winner):hover {
     background-color: #475569;
 }
 
@@ -156,4 +156,9 @@ button {
 
 .oStyle {
     color: #FB7185;
+}
+
+/* Winner */
+.winner {
+    background-color: #166534;
 }
