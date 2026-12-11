@@ -1,5 +1,6 @@
 const boxes = document.querySelectorAll(".box");
 const playerStatus = document.querySelector(".status");
+const result = document.querySelector(".result");
 
 let turnX = true;
 let gameActive = true;
@@ -52,6 +53,7 @@ const checkWinner = () => {
     if (pos1Val != "" && pos2Val != "" && pos3Val != "") {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
         playerStatus.innerText = "Game Over!";
+        result.innerText = `Player ${pos1Val} Wins!`
         gameActive = false;
         
         pattern.forEach((index) => {
@@ -65,6 +67,7 @@ const checkWinner = () => {
   // Game Draw
   if([...boxes].every((box) => box.innerText !== "")) {
     playerStatus.innerText = "Game Over!";
+    result.innerText = "It's a Draw!";
     gameActive = false;
     return;
   }
