@@ -2,9 +2,15 @@ const boxes = document.querySelectorAll(".box");
 const playerStatus = document.querySelector(".status");
 const result = document.querySelector(".result");
 const restartBtn = document.querySelector(".restart-btn");
+const playerXScore = document.querySelector(".playerX");
+const drawScore = document.querySelector(".draw");
+const playerOScore = document.querySelector(".playerO");
 
 let turnX = true;
 let gameActive = true;
+let scoreX = 0;
+let draw = 0;
+let scoreO = 0;
 
 let winPatterns = [
   [0, 1, 2],
@@ -43,7 +49,7 @@ boxes.forEach((box) => {
   });
 });
 
-// Check Winner
+// Check Winner function
 const checkWinner = () => {
   for (let pattern of winPatterns) {
     let pos1Val = boxes[pattern[0]].innerText;
@@ -54,7 +60,17 @@ const checkWinner = () => {
     if (pos1Val != "" && pos2Val != "" && pos3Val != "") {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
         playerStatus.innerText = "Game Over!";
-        result.innerText = `Player ${pos1Val} Wins!`
+        result.innerText = `Player ${pos1Val} Wins!`;
+
+        if(pos1Val === 'X') {
+          scoreX++;
+          playerXScore.innerText = scoreX;
+        }
+        else {
+          scoreO++;
+          playerOScore.innerText = scoreO;
+        }
+
         gameActive = false;
         
         pattern.forEach((index) => {
@@ -69,6 +85,8 @@ const checkWinner = () => {
   if([...boxes].every((box) => box.innerText !== "")) {
     playerStatus.innerText = "Game Over!";
     result.innerText = "It's a Draw!";
+    draw++;
+    drawScore.innerText = draw;
     gameActive = false;
     return;
   }
@@ -80,12 +98,14 @@ const restartBoard = () => {
     box.innerText = "";
     box.classList.remove("xStyle", "oStyle", "winner");
   }
+
   turnX = true;
   gameActive = true;
   playerStatus.innerText = "Player X's Turn";
   result.innerText = "";
 }
 
+// Restart button add click event
 restartBtn.addEventListener("click", () => {
   restartBoard();
 })
