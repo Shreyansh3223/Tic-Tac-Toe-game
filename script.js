@@ -1,6 +1,7 @@
 const boxes = document.querySelectorAll(".box");
 const playerStatus = document.querySelector(".status");
 const result = document.querySelector(".result");
+const restartBtn = document.querySelector(".restart-btn");
 
 let turnX = true;
 let gameActive = true;
@@ -72,3 +73,19 @@ const checkWinner = () => {
     return;
   }
 };
+
+// Restart Game
+const restartBoard = () => {
+  for(let box of boxes) {
+    box.innerText = "";
+    box.classList.remove("xStyle", "oStyle", "winner");
+  }
+  turnX = true;
+  gameActive = true;
+  playerStatus.innerText = "Player X's Turn";
+  result.innerText = "";
+}
+
+restartBtn.addEventListener("click", () => {
+  restartBoard();
+})
