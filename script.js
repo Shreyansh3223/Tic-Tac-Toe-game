@@ -1,4 +1,8 @@
 const boxes = document.querySelectorAll(".box");
+const playerStatus = document.querySelector(".status");
+
+let turnX = true;
+let gameActive = true;
 
 let winPatterns = [
     [0, 1, 2],
@@ -11,22 +15,40 @@ let winPatterns = [
     [2, 4, 6]
 ];
 
-let turnO = true;
-
+// All Boxes add click event
 boxes.forEach((box) => {
     box.addEventListener("click", () => {
-        if(box.innerText != "") {
+        if(gameActive === false || box.innerText != "") {
             return;
         }
-        if(turnO == true) {
+        if(turnX == true) {
             box.innerText = "X";
             box.classList.add("xStyle");
-            turnO = false;
+            playerStatus.innerText = "Player O's Turn";
+            turnX = false;
         }
         else {
             box.innerText = "O";
             box.classList.add("oStyle");
-            turnO = true;
+            playerStatus.innerText = "Player X's Turn"
+            turnX = true;
         }
+        checkWinner();
     })
 })
+
+// Check Winner
+const checkWinner = () => {
+    for(let pattern of winPatterns) {
+        let pos1Val = boxes[pattern[0]].innerText;
+        let pos2Val = boxes[pattern[1]].innerText;
+        let pos3Val = boxes[pattern[2]].innerText;
+
+        if(pos1Val != "" && pos2Val != "" && pos3Val != "") {
+            if(pos1Val === pos2Val && pos2Val === pos3Val) {
+                console.log("Winner");
+                gameActive = false
+            }
+        }
+    }
+}
