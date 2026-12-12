@@ -6,6 +6,8 @@ const playerXScore = document.querySelector(".playerX");
 const drawScore = document.querySelector(".draw");
 const playerOScore = document.querySelector(".playerO");
 const newGameBtn = document.querySelector(".newGame-btn");
+const userVsUserBtn = document.querySelector(".userVsUserBtn");
+const userVsCompBtn = document.querySelector(".userVsCompBtn");
 
 let turnX = true;
 let gameActive = true;

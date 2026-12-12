@@ -64,11 +64,11 @@ button {
     background-color: #0284c7;
 } 
 
-.userVsComp {
+.userVsCompBtn {
     background-color: #334155;
 }
 
-.userVsComp:hover {
+.userVsCompBtn:hover {
     background-color: #0284c7;
 }
 
