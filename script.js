@@ -14,6 +14,7 @@ let gameActive = true;
 let scoreX = 0;
 let draw = 0;
 let scoreO = 0;
+let gameMode = "pvp";
 
 let winPatterns = [
   [0, 1, 2],
@@ -124,3 +125,17 @@ const newGame = () => {
 }
 
 newGameBtn.addEventListener("click", newGame);
+
+
+// Mode switching functionality
+userVsUserBtn.addEventListener("click", () => {
+  gameMode = "pvp";
+  userVsUserBtn.classList.add("hoverBtn");
+  userVsCompBtn.classList.remove("hoverBtn");
+});
+
+userVsCompBtn.addEventListener("click", () => {
+  gameMode = "pvc";
+  userVsCompBtn.classList.add("hoverBtn");
+  userVsUserBtn.classList.remove("hoverBtn");
+})

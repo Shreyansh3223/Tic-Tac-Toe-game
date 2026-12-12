@@ -56,6 +56,14 @@ button {
     transition: 0.3s;
 }
 
+.mode-btn {
+    background-color: #334155;
+}
+
+.mode-btn:hover {
+    background-color: #0284c7;
+}
+
 .hoverBtn {
     background-color: #0ea5e9;
 }
@@ -63,14 +71,6 @@ button {
 .hoverBtn:hover {
     background-color: #0284c7;
 } 
-
-.userVsCompBtn {
-    background-color: #334155;
-}
-
-.userVsCompBtn:hover {
-    background-color: #0284c7;
-}
 
 .newGame-btn {
     background-color: #16a34a;
