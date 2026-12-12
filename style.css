@@ -1,164 +1,164 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    /* background: linear-gradient(135deg, #141e30, #243b55); */
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  /* background: linear-gradient(135deg, #141e30, #243b55); */
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Container styling */
 .container {
-    width: 100%;
-    max-width: 420px;
-    background-color: #1e293b;
-    padding: 30px 25px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  max-width: 420px;
+  background-color: #1e293b;
+  padding: 30px 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
 }
 
 /* H1-heading styling */
 h1 {
-    font-size: 35px;
-    color: #38bdf8;
+  font-size: 35px;
+  color: #38bdf8;
 }
 
 /* para styling */
 .para {
-    font-size: 16px;
-    color: #94A3B8;
-    margin: 8px 0 25px 0;
+  font-size: 16px;
+  color: #94a3b8;
+  margin: 8px 0 25px 0;
 }
 
 /* buttons styling */
 .mode-selection {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 25px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
 }
 
 button {
-    cursor: pointer;
-    padding: 12px;
-    border-radius: 10px;
-    font-weight: bold;
-    border: none;
-    outline: none;
-    width: 180px;
-    color: #fff;
-    transition: 0.3s;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  border: none;
+  outline: none;
+  width: 180px;
+  color: #fff;
+  transition: 0.3s;
 }
 
 .mode-btn {
-    background-color: #334155;
+  background-color: #334155;
 }
 
 .mode-btn:hover {
-    background-color: #0284c7;
+  background-color: #0284c7;
 }
 
 .hoverBtn {
-    background-color: #0ea5e9;
+  background-color: #0ea5e9;
 }
 
 .hoverBtn:hover {
-    background-color: #0284c7;
-} 
+  background-color: #0284c7;
+}
 
 .newGame-btn {
-    background-color: #16a34a;
+  background-color: #16a34a;
 }
 
 .newGame-btn:hover {
-    background-color: #15803d;
+  background-color: #15803d;
 }
 
 /* Status styling */
 .status {
-    color: #facc1f;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 20px;
+  color: #facc1f;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 20px;
 }
 
 /* All boxes styling */
 .all-boxes {
-    display: grid;
-    grid-template-rows: repeat(3, 1fr);
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
-.box{
-    background-color: #334155;
-    aspect-ratio: 1;
-    border-radius: 12px;
-    transition: background-color 0.2s;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 55px;
-    font-weight: bold;
+.box {
+  background-color: #334155;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  transition: background-color 0.2s;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+  font-weight: bold;
 }
 
 .box:not(.winner):hover {
-    background-color: #475569;
+  background-color: #475569;
 }
 
 /* Result Styling */
 .result {
-    font-size: 22px;
-    font-weight: bold;
-    color: #4ade80;
-    margin-top: 20px;
-    min-height: 28px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #4ade80;
+  margin-top: 20px;
+  min-height: 28px;
 }
 
 /* Restart Game & New Game Buttons Styling */
 .buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 /* Score Board Styling*/
 .scoreBoard {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #475569;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #475569;
 }
 
-.scoreBoard h3{
-    font-size: 14px;
-    color: #94a3b8;
+.scoreBoard h3 {
+  font-size: 14px;
+  color: #94a3b8;
 }
 
 .scoreBoard p {
-    margin-top: 8px;
-    font-size: 25px;
-    color: #38bdf8;
+  margin-top: 8px;
+  font-size: 25px;
+  color: #38bdf8;
 }
 
 /* Box text color styling */
 .xStyle {
-    color: #38BDf8;
+  color: #38bdf8;
 }
 
 .oStyle {
-    color: #FB7185;
+  color: #fb7185;
 }
 
 /* Winner */
 .winner {
-    background-color: #166534;
+  background-color: #166534;
 }

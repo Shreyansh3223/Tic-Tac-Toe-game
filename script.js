@@ -15,6 +15,7 @@ let scoreX = 0;
 let draw = 0;
 let scoreO = 0;
 let gameMode = "pvp";
+let computerTimer = null;
 
 let winPatterns = [
   [0, 1, 2],
@@ -34,6 +35,10 @@ boxes.forEach((box) => {
       return;
     }
 
+    if (gameMode === "pvc" && turnX === false) {
+      return;
+    }
+
     // Turn -> X
     if (turnX == true) {
       box.innerText = "X";
@@ -41,7 +46,7 @@ boxes.forEach((box) => {
       playerStatus.innerText = "Player O's Turn";
       turnX = false;
 
-    // Turn -> O
+      // Turn -> O
     } else {
       box.innerText = "O";
       box.classList.add("oStyle");
@@ -50,6 +55,10 @@ boxes.forEach((box) => {
     }
 
     checkWinner();
+
+    if (gameMode === "pvc" && turnX === false && gameActive === true) {
+      computerTimer = setTimeout(computerMove, 500);
+    }
   });
 });
 
@@ -66,27 +75,26 @@ const checkWinner = () => {
         playerStatus.innerText = "Game Over!";
         result.innerText = `Player ${pos1Val} Wins!`;
 
-        if(pos1Val === 'X') {
+        if (pos1Val === "X") {
           scoreX++;
           playerXScore.innerText = scoreX;
-        }
-        else {
+        } else {
           scoreO++;
           playerOScore.innerText = scoreO;
         }
 
         gameActive = false;
-        
+
         pattern.forEach((index) => {
-            boxes[index].classList.add("winner")
-        })
+          boxes[index].classList.add("winner");
+        });
         return;
       }
     }
   }
 
   // Game Draw
-  if([...boxes].every((box) => box.innerText !== "")) {
+  if ([...boxes].every((box) => box.innerText !== "")) {
     playerStatus.innerText = "Game Over!";
     result.innerText = "It's a Draw!";
     draw++;
@@ -98,7 +106,7 @@ const checkWinner = () => {
 
 // Restart Game functionality
 const restartBoard = () => {
-  for(let box of boxes) {
+  for (let box of boxes) {
     box.innerText = "";
     box.classList.remove("xStyle", "oStyle", "winner");
   }
@@ -107,10 +115,12 @@ const restartBoard = () => {
   gameActive = true;
   playerStatus.innerText = "Player X's Turn";
   result.innerText = "";
-}
+
+  clearTimeout(computerTimer);
+  computerTimer = null;
+};
 
 restartBtn.addEventListener("click", restartBoard);
-
 
 // New game functionality
 const newGame = () => {
@@ -122,14 +132,13 @@ const newGame = () => {
   playerXScore.innerText = scoreX;
   drawScore.innerText = draw;
   playerOScore.innerText = scoreO;
-}
+};
 
 newGameBtn.addEventListener("click", newGame);
 
-
 // Mode switching functionality
 userVsUserBtn.addEventListener("click", () => {
-  if(gameMode === "pvp") {
+  if (gameMode === "pvp") {
     return;
   }
   gameMode = "pvp";
@@ -139,11 +148,37 @@ userVsUserBtn.addEventListener("click", () => {
 });
 
 userVsCompBtn.addEventListener("click", () => {
-  if(gameMode === "pvc") {
+  if (gameMode === "pvc") {
     return;
   }
   gameMode = "pvc";
   userVsCompBtn.classList.add("hoverBtn");
   userVsUserBtn.classList.remove("hoverBtn");
   newGame();
-})
+});
+
+// Computer move functionality
+const computerMove = () => {
+  let emptyBoxes = [];
+  for (let box of boxes) {
+    if (box.innerText === "") {
+      emptyBoxes.push(box);
+    }
+  }
+  if (emptyBoxes.length === 0) {
+    return;
+  }
+
+  randomChoice(emptyBoxes);
+};
+
+// Random Computer Choice
+const randomChoice = (emptyBoxes) => {
+  let randIdx = Math.floor(Math.random() * emptyBoxes.length);
+  let randomBox = emptyBoxes[randIdx];
+  randomBox.innerText = "O";
+  randomBox.classList.add("oStyle");
+  turnX = true;
+  playerStatus.innerText = "Player X's Turn";
+  checkWinner();
+};
