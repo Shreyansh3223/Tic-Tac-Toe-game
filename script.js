@@ -129,13 +129,21 @@ newGameBtn.addEventListener("click", newGame);
 
 // Mode switching functionality
 userVsUserBtn.addEventListener("click", () => {
+  if(gameMode === "pvp") {
+    return;
+  }
   gameMode = "pvp";
   userVsUserBtn.classList.add("hoverBtn");
   userVsCompBtn.classList.remove("hoverBtn");
+  newGame();
 });
 
 userVsCompBtn.addEventListener("click", () => {
+  if(gameMode === "pvc") {
+    return;
+  }
   gameMode = "pvc";
   userVsCompBtn.classList.add("hoverBtn");
   userVsUserBtn.classList.remove("hoverBtn");
+  newGame();
 })
