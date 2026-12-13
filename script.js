@@ -74,7 +74,12 @@ const checkWinner = () => {
     if (pos1Val != "" && pos2Val != "" && pos3Val != "") {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
         playerStatus.innerText = "Game Over!";
-        result.innerText = `Player ${pos1Val} Wins!`;
+        if(gameMode === "pvc"  && pos1Val === 'O') {
+          result.innerText = "Computer Wins!";
+        }
+        else {
+          result.innerText = `Player ${pos1Val} Wins!`;
+        }
 
         if (pos1Val === "X") {
           scoreX++;
