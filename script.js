@@ -8,6 +8,7 @@ const playerOScore = document.querySelector(".playerO");
 const newGameBtn = document.querySelector(".newGame-btn");
 const userVsUserBtn = document.querySelector(".userVsUserBtn");
 const userVsCompBtn = document.querySelector(".userVsCompBtn");
+const playerOLabel = document.querySelector(".playerOLabel");
 
 let turnX = true;
 let gameActive = true;
@@ -28,7 +29,7 @@ let winPatterns = [
   [2, 4, 6],
 ];
 
-// All Boxes add click event
+// Handle Box Click Events
 boxes.forEach((box) => {
   box.addEventListener("click", () => {
     if (gameActive === false || box.innerText != "") {
@@ -39,14 +40,14 @@ boxes.forEach((box) => {
       return;
     }
 
-    // Turn -> X
+    // Player X's Turn
     if (turnX == true) {
       box.innerText = "X";
       box.classList.add("xStyle");
       playerStatus.innerText = "Player O's Turn";
       turnX = false;
 
-      // Turn -> O
+      // Player O's Turn
     } else {
       box.innerText = "O";
       box.classList.add("oStyle");
@@ -62,14 +63,14 @@ boxes.forEach((box) => {
   });
 });
 
-// Check Winner function
+// Check for Winner or Draw
 const checkWinner = () => {
   for (let pattern of winPatterns) {
     let pos1Val = boxes[pattern[0]].innerText;
     let pos2Val = boxes[pattern[1]].innerText;
     let pos3Val = boxes[pattern[2]].innerText;
 
-    // Got the winner
+    // Check Winning Combination
     if (pos1Val != "" && pos2Val != "" && pos3Val != "") {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
         playerStatus.innerText = "Game Over!";
@@ -93,7 +94,7 @@ const checkWinner = () => {
     }
   }
 
-  // Game Draw
+  // Check for Draw
   if ([...boxes].every((box) => box.innerText !== "")) {
     playerStatus.innerText = "Game Over!";
     result.innerText = "It's a Draw!";
@@ -104,7 +105,7 @@ const checkWinner = () => {
   }
 };
 
-// Restart Game functionality
+// Restart Game Functionality
 const restartBoard = () => {
   for (let box of boxes) {
     box.innerText = "";
@@ -122,7 +123,7 @@ const restartBoard = () => {
 
 restartBtn.addEventListener("click", restartBoard);
 
-// New game functionality
+// New Game Functionality
 const newGame = () => {
   restartBoard();
   scoreX = 0;
@@ -136,7 +137,7 @@ const newGame = () => {
 
 newGameBtn.addEventListener("click", newGame);
 
-// Mode switching functionality
+// Game Mode Switching
 userVsUserBtn.addEventListener("click", () => {
   if (gameMode === "pvp") {
     return;
@@ -144,6 +145,7 @@ userVsUserBtn.addEventListener("click", () => {
   gameMode = "pvp";
   userVsUserBtn.classList.add("hoverBtn");
   userVsCompBtn.classList.remove("hoverBtn");
+  playerOLabel.innerText = "Player O";
   newGame();
 });
 
@@ -154,12 +156,34 @@ userVsCompBtn.addEventListener("click", () => {
   gameMode = "pvc";
   userVsCompBtn.classList.add("hoverBtn");
   userVsUserBtn.classList.remove("hoverBtn");
+  playerOLabel.innerText = "Computer";
   newGame();
 });
 
-// Computer move functionality
+// Computer Move Logic
 const computerMove = () => {
   let emptyBoxes = [];
+  let winningIndex = findWinningMove("O");
+  if (winningIndex !== null) {
+    let winningBox = boxes[winningIndex];
+    winningBox.innerText = "O";
+    winningBox.classList.add("oStyle");
+    checkWinner();
+
+    return;
+  }
+
+  let blockingIndex = findWinningMove("X");
+  if (blockingIndex !== null) {
+    let blockingBox = boxes[blockingIndex];
+    blockingBox.innerText = "O";
+    blockingBox.classList.add("oStyle");
+    turnX = true;
+    playerStatus.innerText = "Player X's Turn";
+    checkWinner();
+    return;
+  }
+
   for (let box of boxes) {
     if (box.innerText === "") {
       emptyBoxes.push(box);
@@ -172,7 +196,7 @@ const computerMove = () => {
   randomChoice(emptyBoxes);
 };
 
-// Random Computer Choice
+// Random Computer Move
 const randomChoice = (emptyBoxes) => {
   let randIdx = Math.floor(Math.random() * emptyBoxes.length);
   let randomBox = emptyBoxes[randIdx];
@@ -181,4 +205,27 @@ const randomChoice = (emptyBoxes) => {
   turnX = true;
   playerStatus.innerText = "Player X's Turn";
   checkWinner();
+};
+
+// Find Winning or Blocking Move
+const findWinningMove = (player) => {
+  for (let pattern of winPatterns) {
+    let pos1Val = boxes[pattern[0]].innerText;
+    let pos2Val = boxes[pattern[1]].innerText;
+    let pos3Val = boxes[pattern[2]].innerText;
+
+    if (pos1Val === player && pos2Val === player && pos3Val === "") {
+      return pattern[2];
+    }
+
+    if (pos1Val === player && pos2Val === "" && pos3Val === player) {
+      return pattern[1];
+    }
+
+    if (pos1Val === "" && pos2Val === player && pos3Val === player) {
+      return pattern[0];
+    }
+  }
+
+  return null;
 };

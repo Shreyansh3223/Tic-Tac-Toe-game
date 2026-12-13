@@ -5,7 +5,7 @@
 }
 
 body {
-  /* background: linear-gradient(135deg, #141e30, #243b55); */
+  background: linear-gradient(135deg, #141e30, #243b55);
   font-family: Arial, sans-serif;
   min-height: 100vh;
   display: flex;
@@ -13,7 +13,7 @@ body {
   align-items: center;
 }
 
-/* Container styling */
+/* Container Styling */
 .container {
   width: 100%;
   max-width: 420px;
@@ -24,20 +24,20 @@ body {
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
 }
 
-/* H1-heading styling */
+/* Main Heading Styling */
 h1 {
   font-size: 35px;
   color: #38bdf8;
 }
 
-/* para styling */
+/* Subtitle Styling */
 .para {
   font-size: 16px;
   color: #94a3b8;
   margin: 8px 0 25px 0;
 }
 
-/* buttons styling */
+/* Button Styling */
 .mode-selection {
   display: flex;
   gap: 10px;
@@ -80,7 +80,7 @@ button {
   background-color: #15803d;
 }
 
-/* Status styling */
+/* Game Status Styling */
 .status {
   color: #facc1f;
   font-size: 20px;
@@ -88,7 +88,7 @@ button {
   margin-bottom: 20px;
 }
 
-/* All boxes styling */
+/* Game Board and Cell Styling */
 .all-boxes {
   display: grid;
   grid-template-rows: repeat(3, 1fr);
@@ -113,7 +113,7 @@ button {
   background-color: #475569;
 }
 
-/* Result Styling */
+/* Game Result Styling */
 .result {
   font-size: 22px;
   font-weight: bold;
@@ -122,14 +122,14 @@ button {
   min-height: 28px;
 }
 
-/* Restart Game & New Game Buttons Styling */
+/* Game Control Button Styling */
 .buttons {
   display: flex;
   gap: 10px;
   margin-top: 20px;
 }
 
-/* Score Board Styling*/
+/* Scoreboard Styling */
 .scoreBoard {
   display: flex;
   justify-content: space-between;
@@ -149,7 +149,7 @@ button {
   color: #38bdf8;
 }
 
-/* Box text color styling */
+/* Player Symbol Styling */
 .xStyle {
   color: #38bdf8;
 }
@@ -158,7 +158,7 @@ button {
   color: #fb7185;
 }
 
-/* Winner */
+/* Winning Cell Highlight */
 .winner {
   background-color: #166534;
 }
